@@ -9,6 +9,7 @@
 console.log("Running the game");
 
 
+
 // End game code
 function endGame(_player, _obstacle){
     console.log("Game ended, you got "+score+" points.")
@@ -18,7 +19,21 @@ function endGame(_player, _obstacle){
     firebase.database().ref('/users/' + GLOBAL_user.uid + "/GDScore").update({
         score
     })
-}
+    firebase.database().ref('/users/' + GLOBAL_user.uid + "/GDScore/highScore").once("value", setHighestScore, fb_readError)
+};
+
+function setHighestScore(snapshot){
+  highScore = snapshot.val();
+  console.log(highScore)
+  if(highScore == null){
+    console.log("nothing")
+  } else if(highScore < score) {
+    highScore = score
+    firebase.database().ref('/users/' + GLOBAL_user.uid + "/GDScore").update({
+        highScore
+    })
+  }
+};
 
 
 
@@ -128,7 +143,7 @@ function endScreen(){
     fill(255);
     stroke(0);
     strokeWeight(4);
-    text("You died! Too bad :-(", 50, 50);
+    text("You died!", 50, 50);
     textSize(24);
     text("your score was: "+score, 50, 110);
     textSize(14);

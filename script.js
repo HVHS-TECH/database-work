@@ -1,4 +1,5 @@
 var GLOBAL_user
+const HTML_OUTPUT = document.getElementById("highScores");
 
 function fb_login(){
   authenticationListener = firebase.auth().onAuthStateChanged(fb_handleLogin);
@@ -40,7 +41,10 @@ function writeForm(){
     firebase.database().ref('/users/' + GLOBAL_user.uid).set({
       name: name,
       age: age,
-      GDScore: 0
+      GDScore: {
+        score: 0,
+        highScore: 0
+      }
     })
     firebase.database().ref('/users').once("value", display, fb_readError)
     firebase.database().ref('/users/' + GLOBAL_user.uid).once("value", display, fb_readError)
@@ -59,4 +63,19 @@ function display(snapshot){
 function fb_readError(error){
   console.log("uh oh somthing went very very wrong");
   console.error(error);
+};
+
+function displayHighScores(snapshot){
+  dbData = snapshot.val();
+  snapshot.forEach(fb_showOneScore)
+};
+
+function fb_showOneScore(child){
+  console.log(child.val().name + " got " + child.val().GDScore.highScore)
+  HTML_OUTPUT.innerHTML = child.val().name + ": " + child.val().GDScore.highScore
+}
+
+function fb_highScoreListener(){
+  console.log("listen")
+  firebase.database().ref('/users').on("value", displayHighScores)
 };

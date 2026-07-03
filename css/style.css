@@ -4,7 +4,6 @@ body {
   justify-content: center;
   align-items: center;
   height: 100vh;
-  margin: 0;
   background-color: #f0f0f0;
 }
 
@@ -52,4 +51,14 @@ input {
 #statusMessage {
   margin-top: 1rem;
   font-style: italic;
+}
+
+.highscoretable {
+  background-color: #4b4949d1;
+  border-color: #7c6950;
+  border: solid 4px hsl(0, 0%, 57%);
+  color: #ffffff;
+  width: 200px;
+  margin: 10px;
+  padding: 10px;
 }
